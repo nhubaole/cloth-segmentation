@@ -1,0 +1,92 @@
+{
+  "image_shape": {
+    "height": 1080,
+    "width": 1080
+  },
+  "classes": {
+    "upper_body": {
+      "class_id": 1,
+      "class_name": "upper_body",
+      "area": 138928.0,
+      "centroid": {
+        "x": 361,
+        "y": 801
+      },
+      "bbox": {
+        "x": 195,
+        "y": 533,
+        "width": 336,
+        "height": 501
+      },
+      "corners": {
+        "top_left": {
+          "x": 195,
+          "y": 533
+        },
+        "top_right": {
+          "x": 531,
+          "y": 533
+        },
+        "bottom_left": {
+          "x": 195,
+          "y": 1034
+        },
+        "bottom_right": {
+          "x": 531,
+          "y": 1034
+        }
+      },
+      "extreme_points": {
+        "top": {
+          "x": 449,
+          "y": 533
+        },
+        "bottom": {
+          "x": 198,
+          "y": 1033
+        },
+        "left": {
+          "x": 195,
+          "y": 1029
+        },
+        "right": {
+          "x": 530,
+          "y": 572
+        }
+      },
+      "contour_points": [
+        {
+          "x": 519,
+          "y": 562
+        },
+        {
+          "x": 449,
+          "y": 533
+        },
+        {
+          "x": 359,
+          "y": 603
+        },
+        {
+          "x": 280,
+          "y": 539
+        },
+        {
+          "x": 209,
+          "y": 570
+        },
+        {
+          "x": 195,
+          "y": 1032
+        },
+        {
+          "x": 524,
+          "y": 1025
+        }
+      ],
+      "num_contour_points": 7,
+      "aspect_ratio": 0.6706586826347305,
+      "extent": 0.8253017773975858
+    }
+  }
+}

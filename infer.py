@@ -1,8 +1,10 @@
 import os
+import json
 
 from tqdm import tqdm
 from PIL import Image
 import numpy as np
+import cv2
 
 import warnings
 
@@ -15,15 +17,19 @@ import torchvision.transforms as transforms
 
 from data.base_dataset import Normalize_image
 from utils.saving_utils import load_checkpoint_mgpu
+from utils.keypoint_extractor import KeypointExtractor
 
-from networks import U2NET
+from networks.u2net import U2NET
 
-device = "cuda"
+device = "cpu"
 
 image_dir = "input_images"
 result_dir = "output_images"
+keypoints_dir = "keypoints_output"
 checkpoint_path = os.path.join("trained_checkpoint", "cloth_segm_u2net_latest.pth")
 do_palette = True
+extract_keypoints = True  # Set to True to extract keypoints
+visualize_keypoints = True  # Set to True to visualize keypoints on images
 
 
 def get_palette(num_cls):
@@ -62,6 +68,12 @@ net = net.eval()
 
 palette = get_palette(4)
 
+# Initialize keypoint extractor if needed
+keypoint_extractor = None
+if extract_keypoints:
+    keypoint_extractor = KeypointExtractor()
+    os.makedirs(keypoints_dir, exist_ok=True)
+
 images_list = sorted(os.listdir(image_dir))
 pbar = tqdm(total=len(images_list))
 for image_name in images_list:
@@ -80,6 +92,31 @@ for image_name in images_list:
     if do_palette:
         output_img.putpalette(palette)
     output_img.save(os.path.join(result_dir, image_name[:-3] + "png"))
+
+    # Extract keypoints if enabled
+    if extract_keypoints and keypoint_extractor is not None:
+        keypoints_dict = keypoint_extractor.extract_all_keypoints(output_arr)
+        
+        # Save keypoints to JSON
+        json_filename = os.path.join(keypoints_dir, image_name[:-3] + "json")
+        with open(json_filename, 'w') as f:
+            json.dump(keypoints_dict, f, indent=2)
+        
+        # Visualize keypoints if enabled
+        if visualize_keypoints:
+            # Convert PIL image to numpy array for OpenCV
+            img_array = np.array(img)
+            # Convert RGB to BGR for OpenCV
+            img_bgr = cv2.cvtColor(img_array, cv2.COLOR_RGB2BGR)
+            
+            # Draw keypoints
+            vis_image = keypoint_extractor.visualize_keypoints(img_bgr, keypoints_dict)
+            
+            # Convert back to RGB and save
+            vis_image_rgb = cv2.cvtColor(vis_image, cv2.COLOR_BGR2RGB)
+            vis_pil = Image.fromarray(vis_image_rgb)
+            vis_filename = os.path.join(result_dir, image_name[:-3] + "_keypoints.png")
+            vis_pil.save(vis_filename)
 
     pbar.update(1)
 
