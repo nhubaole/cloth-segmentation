@@ -43,7 +43,7 @@ Here command is for single node, 4 gpu. Tested only for single node.
 
 
 # Testing/Inference
-- Download pretrained model from this [link](https://drive.google.com/file/d/1mhF3yqd7R-Uje092eypktNl-RoZNuiCJ/view?usp=sharing)(165 MB) in `trained_checkpoint` folder.
+- Download pretrained model from this [link](https://drive.google.com/file/d/1H2JHqgQGjGCumAnU_-dCm4gPih-UDdH_/view?usp=sharing)(165 MB) in `trained_checkpoint` folder.
 - Put input images in `input_images` folder
 - Run `python infer.py` for inference.
 - Output will be saved in `output_images`
